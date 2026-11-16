@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Sequel's shared Renovate preset. Repositories extend it with github>sequelcore/renovate-config.",
+  "extends": ["config:recommended", ":semanticCommits", ":dependencyDashboard"],
+  "timezone": "America/Tijuana",
+  "automerge": false,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Group third-party minor and patch upgrades into one weekly PR.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchPackageNames": ["!@sequelcore/**"],
+      "groupName": "third-party minor and patch",
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Sequel's own packages: one PR each, as soon as they are published.",
+      "matchPackageNames": ["@sequelcore/**"],
+      "minimumReleaseAge": null,
+      "labels": ["sequel-package"]
+    },
+    {
+      "description": "A major upgrade is one PR per app, never grouped.",
+      "matchUpdateTypes": ["major"],
+      "groupName": null,
+      "labels": ["major"]
+    }
+  ]
+}

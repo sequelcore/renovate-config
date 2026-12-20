@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Applied by the Mend Renovate app to every repository in the organization, so each one follows the shared preset without a renovate.json of its own.",
-  "extends": ["github>sequelcore/renovate-config"],
+  "description": "The Mend Renovate app applies this to every repository in the organization: each follows the shared preset with no renovate.json of its own and no onboarding pull request.",
+  "extends": [
+    "github>sequelcore/renovate-config"
+  ],
   "onboarding": false,
   "requireConfig": "optional"
 }
